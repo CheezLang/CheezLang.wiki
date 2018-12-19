@@ -50,7 +50,7 @@ This function can now be used to add any values which support the __+__ operator
 
 When calling this function the compiler infers a concrete type for __$T__ and then creates a new version of this function where __T__ is the inferred type.
 
-The compiler uses can use parameters and the return type to infer polymorphic types, but it only uses the ones which are annotated with a dollar sign __$__.
+The compiler can use parameters and the return type to infer polymorphic types, but it only uses the ones which are annotated with a dollar sign __$__.
 
 In this case it will only use the first parameter to infer the type of __T__.
 
