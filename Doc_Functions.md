@@ -100,6 +100,8 @@ fn Print(v: $T) {
         } else {
             PrintString("false")
         }
+    } else if (@typeseq(string, T)) {
+        PrintString(v)
     } else if @isint(T) {
         PrintInt(v)
     } else if @typeseq(T, f64) {
@@ -113,7 +115,7 @@ fn Print(v: $T) {
     } else if @isenum(T) {
         PrintInt((int)v)
     } else if @typeseq(T, char) {
-        PrintChar((char)v)
+        PrintChar(v)
     } else if @typeseq(T, $X[]) {
         PrintSlice(v)
     } else {
