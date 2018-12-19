@@ -185,6 +185,11 @@ There is no default case yet.
 ```rust
 #load("std/io/io.che")
 
+enum Test {
+    Foo
+    Bar
+}
+
 fn Main() {
     let t = Test.Foo
 
