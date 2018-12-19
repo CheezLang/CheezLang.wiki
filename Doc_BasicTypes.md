@@ -27,9 +27,11 @@ To get the address of a variable put `&` in front of the variable name.
 
 To dereference a pointer use `<<`
 ```rust
-let a: int = 5          // int
-let a_ptr: int& = &a    // pointer to int
-let b = <<a_ptr         // b == 5
+fn Main() {
+    let a: int = 5          // int
+    let a_ptr: int& = &a    // pointer to int
+    let b = <<a_ptr         // b == 5
+}
 ```
 
 ## Arrays and Slices
