@@ -4,7 +4,7 @@ These are the basic types:
 - number types
   - `i8`, `i16`, `i32`, `i64`
   - `u8`, `u16`, `u32`, `u64`
-  - `f32`, `t64`
+  - `f32`, `f64`
 - other
   - `string` - a C-style string
   - `bool` - 1 byte boolean
