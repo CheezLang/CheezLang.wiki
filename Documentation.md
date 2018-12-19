@@ -8,3 +8,5 @@ This is the documentation
 - [Traits](https://github.com/Nimaoth/CheezLang/wiki/Doc_Traits)
 - [Compiler Functions](https://github.com/Nimaoth/CheezLang/wiki/Doc_CompilerFunctions)
 - [Compiler Directives](https://github.com/Nimaoth/CheezLang/wiki/Doc_CompilerDirectives)
+
+[For examples of the features look here](https://github.com/Nimaoth/CheezLang/tree/release/examples)
