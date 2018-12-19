@@ -2,6 +2,13 @@
 
 There are a couple of built in functions that get evaluated at compile time:
 
+## @concat
+Concatenate string literals and constant strings at compile time to create a new string literal.
+```rust
+Println(@concat("hello ", "world", "!"))
+Println(@concat("Typename of int is ", @typename(int)))
+```
+
 ## @error
 Raises a compiler error with the specified message.
 ```rust
