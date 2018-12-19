@@ -45,6 +45,46 @@ To allocate variables on the heap use malloc/free.
 }
 ```
 
+## Impl
+
+You can implement functions for structs using an __impl__ block.
+
+When calling functions defined on a struct, the value it is called on gets passed to the function as an implicit first parameter named `self`.
+
+If the function has the `ref` modifier the value gets passed by reference, otherwise it gets passed by value.
+
+If your struct gets bigger you may want to use `ref` for all functions to prevent the overhead of copying the entire struct on each function invocation.
+
+```rust
+struct Vec2 {
+    x: float
+    y: float
+}
+
+impl Vec2 {
+    fn add(other: Vec2) -> Vec2 {
+        return new Vec2 {
+            self.x + other.x,
+            self.y + other.y
+        }
+    }
+    
+    ref fn add_to_this(other: Vec2) {
+        self.x += other.x
+        self.y += other.y
+    }
+}
+
+fn Main() {
+    let v1 = new Vec2{1, 2}
+    let v2 = new Vec2{3, 4}
+
+    let v3 = v1.add(v2)
+
+    v3.add(new Vec2{5, 6})
+}
+```
+
 ## Type parameters
 Structs can accept parameters, currently only types
 
@@ -89,6 +129,18 @@ struct StringBase(CharType: type) {
 let String = StringBase(char)
 let Utf32String = StringBase(int)
 
+impl StringBase($CharType) {
+    ref fn GetLength() -> int {
+        return length
+    }
+
+    ref fn CharAt(i: $T) -> CharType {
+        return data[i]
+    }
+
+    // ...
+}
+
 // ...
 ```
 
@@ -103,6 +155,16 @@ struct Array(ElementType: type) {
     allocator: Allocator
 }
 
+impl Array($ElementType) {
+    ref fn Init() {
+        allocator = new StdHeapAllocator{}
+        length = 0
+        capacity = 10
+        data = allocator.allocate((ulong)capacity, @sizeof(ElementType), @alignof(ElementType))
+    }
+
+    // ...
+}
 // ...
 ```
 
