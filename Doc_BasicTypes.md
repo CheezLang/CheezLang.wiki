@@ -6,11 +6,13 @@ These are the basic types:
   - `u8`, `u16`, `u32`, `u64`
   - `f32`, `f64`
 - other
-  - `string` - a C-style string
+  - `c_string` - a C-style string
   - `bool` - 1 byte boolean
   - `char` - 1 byte character
   - `void`
   - `any`  - a up to 4 byte primitive type
+
+`string` is an alias for `char[]` (char slice, pointer to data + length)
 
 `byte`, `short`, `int`, `long` are aliases for  `i8`, `i16`, `i32`, `i64`
 
