@@ -19,28 +19,30 @@ IMPORTANT: unlike languages like C++/Java/C# etc. Cheez does __not__ allocate va
 To allocate variables on the heap use malloc/free.
 
 ```rust
-{
-    // no explicit names
-    let v = new Vec3 { 1, 2, 3 }
+fn Main() {
+    {
+        // no explicit names
+        let v = new Vec3 { 1, 2, 3 }
 
-    // explicit names
-    let v2 = new Vec3 { x = 1, y = 2, z = 3 }
-}
-
-// new lines instead of commas
-{
-    // no explicit names
-    let v = new Vec3 {
-        1
-        2
-        3
+        // explicit names
+        let v2 = new Vec3 { x = 1, y = 2, z = 3 }
     }
 
-    // explicit names
-    let v2 = new Vec3 {
-        x = 1
-        y = 2
-        z = 3
+    // new lines instead of commas
+    {
+        // no explicit names
+        let v = new Vec3 {
+            1
+            2
+            3
+        }
+
+        // explicit names
+        let v2 = new Vec3 {
+            x = 1
+            y = 2
+            z = 3
+        }
     }
 }
 ```
@@ -167,4 +169,3 @@ impl Array($ElementType) {
 }
 // ...
 ```
-
