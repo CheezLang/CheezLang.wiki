@@ -75,3 +75,34 @@ third
 
 */
 ```
+
+## Examples from the standard library
+```rust
+// std/string.che
+struct StringBase(CharType: type) {
+    data: CharType&
+    length: int
+    capacity: int
+    allocator: Allocator
+}
+
+let String = StringBase(char)
+let Utf32String = StringBase(int)
+
+// ...
+```
+
+```rust
+// std/array.che
+
+// dynamic array
+struct Array(ElementType: type) {
+    data: ElementType&
+    length: uint
+    capacity: uint
+    allocator: Allocator
+}
+
+// ...
+```
+
