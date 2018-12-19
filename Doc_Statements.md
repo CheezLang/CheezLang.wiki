@@ -92,19 +92,19 @@ fn Main() {
         i += 1
     }
 
-    PrintString("`n")
+    Println("")
 
     while i < 6; i += 1 {
         Printf("{}`n", [i])
     }
 
-    PrintString("`n")
+    Println("")
 
     while let i = 6; i < 9; i += 1 {
         Printf("{}`n", [i])
     }
 
-    PrintString("`n")
+    Println("")
 
     while let i = 9; i < 10 {
         Printf("{}`n", [i])
@@ -144,6 +144,7 @@ Continue goes back to the beginning of the loop. If a statement is defined in th
 fn Main() {
     let a = 0
     while a < 10; a += 1 {
+        defer a += 1 // because of bug
         if a % 2 == 0 {
             continue
         }
@@ -162,15 +163,15 @@ fn Main() {
     // "end of loop iteration" will not be printed after breaking
 
     let a = 0
-    while a < 10; PrintString("end of loop iteration`n") {
+    while a < 10; Println("end of loop iteration") {
         defer a += 1
         if a == 5 {
-            PrintString("breaking`n")
+            Println("breaking")
             break
         }
     }
 
-    PrintString("after loop`n")
+    Println("after loop")
 }
 ```
 
@@ -195,25 +196,25 @@ fn Main() {
 
     match t {
         Test.Foo -> {
-            PrintString("Foo`n")
+            Println("Foo")
         }
         Test.Bar -> {
-            PrintString("Bar`n")
+            Println("Bar")
         }
     }
 
     let num = 2
     match num {
-        1 -> PrintString("1`n")
-        2 -> PrintString("2`n")
-        3 -> PrintString("3`n")
+        1 -> Println("1")
+        2 -> Println("2")
+        3 -> Println("3")
     }
 
     let ch = 'c'
     match ch {
-        'a' -> PrintString("a`n")
-        'b' -> PrintString("b`n")
-        'c' -> PrintString("c`n")
+        'a' -> Println("a")
+        'b' -> Println("b")
+        'c' -> Println("c")
     }
 
     /*
@@ -244,7 +245,7 @@ fn foo(b: bool) {
         return
     }
 
-    PrintString("foo()`n")
+    Println("foo()")
 }
 
 fn Main() {
@@ -266,15 +267,15 @@ Defer statements will even be executed if the containing block is exited via a _
 #load("std/io/io.che")
 
 fn Main() {
-    defer PrintString("1`n")
-    defer PrintString("2`n")
+    defer Println("1")
+    defer Println("2")
 
     {
-        defer PrintString("3`n")
-        defer PrintString("4`n")
+        defer Println("3")
+        defer Println("4")
     }
-    defer PrintString("5`n")
-    defer PrintString("6`n")
+    defer Println("5")
+    defer Println("6")
 }
 
 /*
