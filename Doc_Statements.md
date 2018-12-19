@@ -8,32 +8,36 @@ Block statements introduce a new scope and are used to group statements together
 All deferred statements in a block will be executed when that block exits, even on return/break/continue.
 
 ```rust
-let a = 5
-let b = 10
-{
-    let a = 0
+fn Main() {
+    let a = 5
+    let b = 10
+    {
+        let a = 0
+        Printf("{}, {}`n", [a, b])
+        // prints:
+        // 0, 10
+
+        {
+            // nested block
+            // ...
+        }
+    }
     Printf("{}, {}`n", [a, b])
     // prints:
-    // 0, 10
-
-    {
-        // nested block
-        // ...
-    }
+    // 5, 10
 }
-Printf("{}, {}`n", [a, b])
-// prints:
-// 5, 10
 ```
 
 ## Variable declaration
 A variable can be declared using the `let` keyword. Variables can shadow previously declared variables, even with a different type.
 ```rust
-let a = 1           // variable of type i32, inferred by the compiler
-let b: i16 = 2      // variable of type i16
-let c: bool         // variable of type bool
+fn Main() {
+    let a = 1           // variable of type i32, inferred by the compiler
+    let b: i16 = 2      // variable of type i16
+    let c: bool         // variable of type bool
 
-let a = (i16)a + b  // new variable a of type 16, shadows the previous a
+    let a = (i16)a + b  // new variable a of type 16, shadows the previous a
+}
 ```
 
 ## If statement
@@ -44,24 +48,26 @@ If statements in Cheez don't use parentheses around the condition. The condition
 An if statement can optionally be followed by an else statement.
 
 ```rust
-if true {
-    // ...
-}
+fn Main() {
+    if true {
+        // ...
+    }
 
-let a = 5
-if a < 10 {
-    // ...
-} else {
-    // ...
-}
+    let a = 5
+    if a < 10 {
+        // ...
+    } else {
+        // ...
+    }
 
-let b = true
-if (b and a == 5) or (!b and a != 5) {
-    // ...
-}
-else
-{
-    // the parentheses dont have to be on the same line, same goes for the else
+    let b = true
+    if (b and a == 5) or (!b and a != 5) {
+        // ...
+    }
+    else
+    {
+        // the parentheses dont have to be on the same line, same goes for the else
+    }
 }
 ```
 
@@ -75,49 +81,51 @@ A while loop can optionally declare a variable at the before the condition.
 A while loop can optionally provide a statement after the condition and before the block which will be executed at the end of every loop iteration.
 
 ```rust
-let i = 0
-while i < 3 {
-    Printf("{}`n", [i])
-    i += 1
+fn Main() {
+    let i = 0
+    while i < 3 {
+        Printf("{}`n", [i])
+        i += 1
+    }
+
+    PrintString("`n")
+
+    while i < 6; i += 1 {
+        Printf("{}`n", [i])
+    }
+
+    PrintString("`n")
+
+    while let i = 6; i < 9; i += 1 {
+        Printf("{}`n", [i])
+    }
+
+    PrintString("`n")
+
+    while let i = 9; i < 10 {
+        Printf("{}`n", [i])
+        i = 10
+    }
+
+    /*
+    Prints:
+
+    0
+    1
+    2
+
+    3
+    4
+    5
+
+    6
+    7
+    8
+
+    9
+
+    */
 }
-
-PrintString("`n")
-
-while i < 6; i += 1 {
-    Printf("{}`n", [i])
-}
-
-PrintString("`n")
-
-while let i = 6; i < 9; i += 1 {
-    Printf("{}`n", [i])
-}
-
-PrintString("`n")
-
-while let i = 9; i < 10 {
-    Printf("{}`n", [i])
-    i = 10
-}
-
-/*
-Prints:
-
-0
-1
-2
-
-3
-4
-5
-
-6
-7
-8
-
-9
-
-*/
 ```
 
 ## Continue and break
@@ -127,12 +135,14 @@ Cheez has __continue__ and __break__ statements which can be used in while loops
 Continue goes back to the beginning of the loop. If a statement is defined in the loop header, after the loop condition, it will be executed when continuing (There is currently a bug so that doesn't work).
 
 ```rust
-let a = 0
-while a < 10; a += 1 {
-    if a % 2 == 0 {
-        continue
+fn Main() {
+    let a = 0
+    while a < 10; a += 1 {
+        if a % 2 == 0 {
+            continue
+        }
+        Printf("Odd number: {}`n", [a])
     }
-    Printf("Odd number: {}`n", [a])
 }
 ```
 
@@ -140,18 +150,20 @@ while a < 10; a += 1 {
 Break breaks out of the loop.
 
 ```rust
-// "end of loop iteration" will not be printed after breaking
+fn Main() {
+    // "end of loop iteration" will not be printed after breaking
 
-let a = 0
-while a < 10; PrintString("end of loop iteration`n") {
-    defer a += 1
-    if a == 5 {
-        PrintString("breaking`n")
-        break
+    let a = 0
+    while a < 10; PrintString("end of loop iteration`n") {
+        defer a += 1
+        if a == 5 {
+            PrintString("breaking`n")
+            break
+        }
     }
-}
 
-PrintString("after loop`n")
+    PrintString("after loop`n")
+}
 ```
 
 ## Match statement
@@ -163,39 +175,41 @@ There is no default case yet.
 
 
 ```rust
-let t = Test.Foo
+fn Main() {
+    let t = Test.Foo
 
-match t {
-    Test.Foo -> {
-        PrintString("Foo`n")
+    match t {
+        Test.Foo -> {
+            PrintString("Foo`n")
+        }
+        Test.Bar -> {
+            PrintString("Bar`n")
+        }
     }
-    Test.Bar -> {
-        PrintString("Bar`n")
+
+    let num = 2
+    match num {
+        1 -> PrintString("1`n")
+        2 -> PrintString("2`n")
+        3 -> PrintString("3`n")
     }
+
+    let ch = 'c'
+    match ch {
+        'a' -> PrintString("a`n")
+        'b' -> PrintString("b`n")
+        'c' -> PrintString("c`n")
+    }
+
+    /*
+    This will print
+
+    Foo
+    2
+    c
+
+    */
 }
-
-let num = 2
-match num {
-    1 -> PrintString("1`n")
-    2 -> PrintString("2`n")
-    3 -> PrintString("3`n")
-}
-
-let ch = 'c'
-match ch {
-    'a' -> PrintString("a`n")
-    'b' -> PrintString("b`n")
-    'c' -> PrintString("c`n")
-}
-
-/*
-This will print
-
-Foo
-2
-c
-
-*/
 ```
 
 ## Return
