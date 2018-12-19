@@ -54,9 +54,13 @@ let b: @typeof(a) = 2
 ## @typeseq
 Returns true if two types are equal.
 ```rust
-Println(@typeseq(int, i32)) // true
-Println(@typeseq(int, u32)) // false
+Println(@typeseq(int, i32))     // true
+Println(@typeseq(int, u32))     // false
 Println(@typeseq(string, bool)) // false
+
+let s = NewString()
+Println(@typeseq(@typeof(s), String))       // true
+Println(@typeseq(StringBase(char), String)) // true
 ```
 
 ## @typename
