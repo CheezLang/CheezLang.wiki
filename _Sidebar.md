@@ -1,3 +1,2 @@
-# Home
-
-# Documentation
+- [Home](https://github.com/Nimaoth/CheezLang/wiki/Home)
+- [Documentation](https://github.com/Nimaoth/CheezLang/wiki/Documentation)
