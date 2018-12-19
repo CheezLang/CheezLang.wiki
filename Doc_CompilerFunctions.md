@@ -1,0 +1,111 @@
+# Compiler Functions
+
+There are a couple of built in functions that get evaluated at compile time:
+
+## @error
+Raises a compiler error with the specified message.
+```rust
+@error("this will not compile")
+```
+
+## @file
+File name of the file this appears in.
+```rust
+// in test.che
+Println(@file())
+// prints "test.che"
+```
+
+## @line
+Line of this expression.
+```rust
+// line 1
+Println(@line()) // line 2
+// prints "2"
+```
+
+## @alignof
+Returns the alignment of a type or the type of the specified variable.
+```rust
+let a: i32 = 5
+Println(@alignof(a))    // 4
+Println(@alignof(i32))  // 4
+Println(@alignof(true)) // 1
+Println(@alignof(bool)) // 1
+```
+
+## @sizeof
+Returns the size in bytes of a type or the type of the specified variable.
+```rust
+let a: i32 = 5
+Println(@sizeof(a))    // 4
+Println(@sizeof(i32))  // 4
+Println(@sizeof(true)) // 1
+Println(@sizeof(bool)) // 1
+```
+
+## @typeof
+Returns the type of an expression.
+```rust
+let a: byte = 1
+let b: @typeof(a) = 2
+```
+
+## @typeseq
+Returns true if two types are equal.
+```rust
+Println(@typeseq(int, i32)) // true
+Println(@typeseq(int, u32)) // false
+Println(@typeseq(string, bool)) // false
+```
+
+## @typename
+Returns a human readable name of a type or the type of the specified variable.
+```rust
+let a: i32 = 5
+Println(@typename(a))    // i32
+Println(@typename(i32))  // i32
+Println(@typename(true)) // bool
+Println(@typename(bool)) // bool
+```
+
+## @is*
+Checks wither the specified type or variables' type is *.
+
+```rust
+enum Foo {
+    foo1
+    foo2
+}
+
+struct Vec2 {
+    x: float
+    y: float
+}
+
+fn Main() {
+    Println(@isfunction(Main))  // true
+    Println(@isfunction(0))     // false
+
+    Println(@isenum(Foo.foo1))  // true
+    Println(@isenum(0))         // false
+
+    Println(@isstruct(Vec2))    // true
+    Println(@isstruct(0))       // false
+    
+    Println(@isstring("str"))   // true
+    Println(@isstring(0))       // false
+    
+    Println(@ispointer(null))   // true
+    Println(@ispointer(0))      // false
+    
+    Println(@isfloat(1.0))      // true
+    Println(@isfloat(0))        // false
+    
+    Println(@isbool(true))      // true
+    Println(@isbool(0))         // false
+    
+    Println(@isint(0))          // true
+    Println(@isint(""))         // false
+}
+```
