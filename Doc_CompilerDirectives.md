@@ -24,3 +24,6 @@ If the path starts with `./` the compiler searches for that file relative to the
 
 ##  #stdcall
 Can be put before a function body to change the calling convention to __stdcall__
+```rust
+fn glewInit() -> GLenum #stdcall;
+```
