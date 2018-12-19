@@ -10,7 +10,7 @@ These are the basic types:
   - `bool` - 1 byte boolean
   - `char` - 1 byte character
   - `void`
-  - `any`  - a up to 8 byte primitive type
+  - `any`  - an 8 byte primitive type
 
 `string` is an alias for `char[]` (char slice, pointer to data + length)
 
