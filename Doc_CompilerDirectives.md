@@ -21,3 +21,6 @@ If the path starts with `./` the compiler searches for that file relative to the
 #lib("./glew32s.lib") // relative to glew.che
 #lib("OpenGL32.Lib")  // part of windows
 ```
+
+##  #stdcall
+Can be put before a function body to change the calling convention to __stdcall__
