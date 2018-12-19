@@ -14,7 +14,7 @@ These are the basic types:
 
 `byte`, `short`, `int`, `long` are aliases for  `i8`, `i16`, `i32`, `i64`
 
-`uyte`, `ushort`, `uint`, `ulong` are aliases for  `u8`, `u16`, `u32`, `u64`
+`ubyte`, `ushort`, `uint`, `ulong` are aliases for  `u8`, `u16`, `u32`, `u64`
 
 `float` and `double` are aliases for `f32` and `f64`
 
