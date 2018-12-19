@@ -8,6 +8,8 @@ Block statements introduce a new scope and are used to group statements together
 All deferred statements in a block will be executed when that block exits, even on return/break/continue.
 
 ```rust
+#load("std/io/io.che")
+
 fn Main() {
     let a = 5
     let b = 10
@@ -81,6 +83,8 @@ A while loop can optionally declare a variable at the before the condition.
 A while loop can optionally provide a statement after the condition and before the block which will be executed at the end of every loop iteration.
 
 ```rust
+#load("std/io/io.che")
+
 fn Main() {
     let i = 0
     while i < 3 {
@@ -135,6 +139,8 @@ Cheez has __continue__ and __break__ statements which can be used in while loops
 Continue goes back to the beginning of the loop. If a statement is defined in the loop header, after the loop condition, it will be executed when continuing (There is currently a bug so that doesn't work).
 
 ```rust
+#load("std/io/io.che")
+
 fn Main() {
     let a = 0
     while a < 10; a += 1 {
@@ -150,6 +156,8 @@ fn Main() {
 Break breaks out of the loop.
 
 ```rust
+#load("std/io/io.che")
+
 fn Main() {
     // "end of loop iteration" will not be printed after breaking
 
@@ -175,6 +183,8 @@ There is no default case yet.
 
 
 ```rust
+#load("std/io/io.che")
+
 fn Main() {
     let t = Test.Foo
 
@@ -218,6 +228,8 @@ The return statement returns from the current function.
 If the function has a return type a value can be specified which will be returned to the caller
 
 ```rust
+#load("std/io/io.che")
+
 fn add(a: int, b: int) -> int {
     return a + b
 }
@@ -246,6 +258,8 @@ Multiple defer statements will be executed in reverse order.
 Defer statements will even be executed if the containing block is exited via a __return__, __break__ or __continue__.
 
 ```rust
+#load("std/io/io.che")
+
 fn Main() {
     defer PrintString("1`n")
     defer PrintString("2`n")
@@ -275,6 +289,8 @@ Prints:
 The __use__ statement can be used to import struct members into the current scope
 
 ```rust
+#load("std/io/io.che")
+
 struct Foo {
     a: int
     b: int
