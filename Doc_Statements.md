@@ -1,5 +1,31 @@
 # Statements
 
+## Blocks
+Curly braces can be used to create a block statement.
+
+Block statements introduce a new scope and are used to group statements together.
+
+All deferred statements in a block will be executed when that block exits, even on return/break/continue.
+
+```rust
+let a = 5
+let b = 10
+{
+    let a = 0
+    Printf("{}, {}`n", [a, b])
+    // prints:
+    // 0, 10
+
+    {
+        // nested block
+        // ...
+    }
+}
+Printf("{}, {}`n", [a, b])
+// prints:
+// 5, 10
+```
+
 ## Variable declaration
 A variable can be declared using the `let` keyword. Variables can shadow previously declared variables, even with a different type.
 ```rust
@@ -94,6 +120,40 @@ Prints:
 */
 ```
 
+## Continue and break
+Cheez has __continue__ and __break__ statements which can be used in while loops.
+
+### Continue
+Continue goes back to the beginning of the loop. If a statement is defined in the loop header, after the loop condition, it will be executed when continuing (There is currently a bug so that doesn't work).
+
+```rust
+let a = 0
+while a < 10; a += 1 {
+    if a % 2 == 0 {
+        continue
+    }
+    Printf("Odd number: {}`n", [a])
+}
+```
+
+### Break
+Break breaks out of the loop.
+
+```rust
+// "end of loop iteration" will not be printed after breaking
+
+let a = 0
+while a < 10; PrintString("end of loop iteration`n") {
+    defer a += 1
+    if a == 5 {
+        PrintString("breaking`n")
+        break
+    }
+}
+
+PrintString("after loop`n")
+```
+
 ## Match statement
 The match statement is like a switch statement in languages like C#. 
 
@@ -136,4 +196,90 @@ Foo
 c
 
 */
+```
+
+## Return
+The return statement returns from the current function.
+
+If the function has a return type a value can be specified which will be returned to the caller
+
+```rust
+fn add(a: int, b: int) -> int {
+    return a + b
+}
+
+fn foo(b: bool) {
+    if b {
+        return
+    }
+
+    PrintString("foo()`n")
+}
+
+fn Main() {
+    let x = add(1, 2)
+    Printf("{}`n", [x])
+    foo(true)   // wont print
+    foo(false)  // prints "foo()"
+}
+```
+
+## Defer
+Defer can be used to defer the execution of a statement until the containing block exits.
+
+Multiple defer statements will be executed in reverse order.
+
+Defer statements will even be executed if the containing block is exited via a __return__, __break__ or __continue__.
+
+```rust
+fn Main() {
+    defer PrintString("1`n")
+    defer PrintString("2`n")
+
+    {
+        defer PrintString("3`n")
+        defer PrintString("4`n")
+    }
+    defer PrintString("5`n")
+    defer PrintString("6`n")
+}
+
+/*
+Prints:
+
+4
+3
+6
+5
+2
+1
+
+*/
+```
+
+## Use
+The __use__ statement can be used to import struct members into the current scope
+
+```rust
+struct Foo {
+    a: int
+    b: int
+    c: int
+}
+
+fn Main() {
+    let f = new Foo { 1, 2, 3 }
+    use f
+    // now a, b, c refer to f.a, f.b, f.c
+
+    Printf("{}, {}, {}`n", [a, b, c])
+    // prints: 1, 2, 3
+
+    a += 3
+    b *= 2
+    c = 1
+
+    Printf("{}, {}, {}`n", [a, b, c])
+    // prints 4, 4, 1
+}
 ```
