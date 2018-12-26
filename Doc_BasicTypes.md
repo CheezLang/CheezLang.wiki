@@ -6,7 +6,6 @@ These are the basic types:
   - `u8`, `u16`, `u32`, `u64`
   - `f32`, `f64`
 - other
-  - `c_string` - a C-style string
   - `bool` - 1 byte boolean
   - `char` - 1 byte character
   - `void`
@@ -21,6 +20,7 @@ These are the basic types:
 `float` and `double` are aliases for `f32` and `f64`
 
 `c_string` is an alias for `char&` (char pointer)
+
 `string` is an alias for `char[]` (slice of chars, see Slices)
 
 ## Pointer
