@@ -32,8 +32,7 @@ fn Main() {
     foo()
     let sum = add(1, 2)
 
-    // PrintString(s: string) is defined in std/io/io.che
-    PrintString("hello`n")
+    println("hello")
 }
 ```
 
@@ -93,45 +92,47 @@ fn Main() {
 ### Examples from the standard library
 ```rust
 // std/io/io.che
-fn Print(v: $T) {
+fn print(v: $T) {
     if @isbool(T) {
         if v {
-            PrintString("true")
+            print_string("true")
         } else {
-            PrintString("false")
+            print_string("false")
         }
     } else if (@typeseq(string, T)) {
-        PrintString(v)
+        print_string(v)
     } else if @isint(T) {
-        PrintInt(v)
+        print_int(v)
     } else if @typeseq(T, f64) {
-        PrintDouble(v)
+        print_float(v)
+    } else if @typeseq(T, f32) {
+        print_float(v)
     } else if @isstring(T) {
-        PrintString(v)
+        print_string(v)
     } else if @typeseq(String, T) {
-        PrintStringl(&v)
+        print_stringl(&v)
     } else if @typeseq(String&, T) {
-        PrintStringl(v)
+        print_stringl(v)
     } else if @isenum(T) {
-        PrintInt((int)v)
+        print_int((int)v)
     } else if @typeseq(T, char) {
-        PrintChar(v)
+        print_char(v)
     } else if @typeseq(T, $X[]) {
-        PrintSlice(v)
+        print_slice(v)
     } else {
-        @error(@typename(T))
+        @error(@concat("print() can't be called with type ", @typename(T)))
     }
 }
 
-fn PrintSlice(slice: $T[]) {
-    Print("[")
+fn printSlice(slice: $T[]) {
+    print("[")
     while let i = 0; i < slice.length; i += 1 {
         if i > 0 {
-            Print(", ")
+            print(", ")
         }
-        Print(slice[i])
+        print(slice[i])
     }
-    Print("]")
+    print("]")
 }
 
 // ...
@@ -140,11 +141,11 @@ fn PrintSlice(slice: $T[]) {
 // main.che
 fn Main() {
     let intSlice: int[] = [1, 2, 3]
-    PrintSlice(intSlice)
-    PrintString("`n")
+    print_slice(intSlice)
+    println("")
 
     let boolSlice: bool[] = [true, false, true]
-    PrintSlice(boolSlice)
-    PrintString("`n")
+    print_slice(boolSlice)
+    println("")
 }
 ```

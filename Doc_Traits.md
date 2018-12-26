@@ -8,11 +8,11 @@ When implementing trait functions for a type the `ref` modifier is not necessary
 #load("std/io/io.che")
 
 trait ToString {
-    fn ToString() -> string;
+    fn to_string() -> string;
 }
 
 impl ToString for bool {
-    fn ToString() -> string {
+    fn to_string() -> string {
         if <<self {
             return "true"
         } else {
@@ -22,8 +22,8 @@ impl ToString for bool {
 }
 
 fn Main() {
-    Println(true.ToString())
-    Println(false.ToString())
+    println(true::to_string())
+    println(false::to_string())
 }
 ```
 
@@ -69,24 +69,24 @@ impl Allocator for StdHeapAllocator {
 ```rust
 // std/io/io.che
 trait Printable {
-    fn Print(str: String&, format: char[]);
+    fn print(str: String&, format: string);
 }
 
 impl Printable for f64 {
-    fn Print(str: String&, format: char[]) {
+    fn print(str: String&, format: string) {
         let buff: char[32]
-        let buff: char[] = buff
-        buff.length = sprintf((char&)buff, "%f", <<self)
-        str.AppendChars(buff)
+        let buff: string = buff
+        buff.length = c_sprintf(buff.data, "%f", <<self)
+        str.append_string(buff)
     }
 }
 
 impl Printable for bool {
-    fn Print(str: String&, format: char[]) {
+    fn print(str: String&, format: string) {
         if <<self {
-            str.AppendString("true")
+            str.append_string("true")
         } else {
-            str.AppendString("false")
+            str.append_string("false")
         }
     }
 }

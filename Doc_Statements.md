@@ -15,7 +15,7 @@ fn Main() {
     let b = 10
     {
         let a = 0
-        Printf("{}, {}`n", [a, b])
+        print_f("{}, {}`n", [a, b])
         // prints:
         // 0, 10
 
@@ -24,7 +24,7 @@ fn Main() {
             // ...
         }
     }
-    Printf("{}, {}`n", [a, b])
+    print_f("{}, {}`n", [a, b])
     // prints:
     // 5, 10
 }
@@ -88,26 +88,26 @@ A while loop can optionally provide a statement after the condition and before t
 fn Main() {
     let i = 0
     while i < 3 {
-        Printf("{}`n", [i])
+        print_f("{}`n", [i])
         i += 1
     }
 
-    Println("")
+    println("")
 
     while i < 6; i += 1 {
-        Printf("{}`n", [i])
+        print_f("{}`n", [i])
     }
 
-    Println("")
+    println("")
 
     while let i = 6; i < 9; i += 1 {
-        Printf("{}`n", [i])
+        print_f("{}`n", [i])
     }
 
-    Println("")
+    println("")
 
     while let i = 9; i < 10 {
-        Printf("{}`n", [i])
+        print_f("{}`n", [i])
         i = 10
     }
 
@@ -136,7 +136,7 @@ fn Main() {
 Cheez has __continue__ and __break__ statements which can be used in while loops.
 
 ### Continue
-Continue goes back to the beginning of the loop. If a statement is defined in the loop header, after the loop condition, it will be executed when continuing (There is currently a bug so that doesn't work).
+Continue goes back to the beginning of the loop. If a statement is defined in the loop header, after the loop condition, it will be executed when continuing.
 
 ```rust
 #load("std/io/io.che")
@@ -144,11 +144,10 @@ Continue goes back to the beginning of the loop. If a statement is defined in th
 fn Main() {
     let a = 0
     while a < 10; a += 1 {
-        defer a += 1 // because of bug
         if a % 2 == 0 {
             continue
         }
-        Printf("Odd number: {}`n", [a])
+        print_f("Odd number: {}`n", [a])
     }
 }
 ```
@@ -163,15 +162,15 @@ fn Main() {
     // "end of loop iteration" will not be printed after breaking
 
     let a = 0
-    while a < 10; Println("end of loop iteration") {
+    while a < 10; println("end of loop iteration") {
         defer a += 1
         if a == 5 {
-            Println("breaking")
+            println("breaking")
             break
         }
     }
 
-    Println("after loop")
+    println("after loop")
 }
 ```
 
@@ -196,25 +195,25 @@ fn Main() {
 
     match t {
         Test.Foo -> {
-            Println("Foo")
+            println("Foo")
         }
         Test.Bar -> {
-            Println("Bar")
+            println("Bar")
         }
     }
 
     let num = 2
     match num {
-        1 -> Println("1")
-        2 -> Println("2")
-        3 -> Println("3")
+        1 -> println("1")
+        2 -> println("2")
+        3 -> println("3")
     }
 
     let ch = 'c'
     match ch {
-        'a' -> Println("a")
-        'b' -> Println("b")
-        'c' -> Println("c")
+        'a' -> println("a")
+        'b' -> println("b")
+        'c' -> println("c")
     }
 
     /*
@@ -245,12 +244,12 @@ fn foo(b: bool) {
         return
     }
 
-    Println("foo()")
+    println("foo()")
 }
 
 fn Main() {
     let x = add(1, 2)
-    Printf("{}`n", [x])
+    print_f("{}`n", [x])
     foo(true)   // wont print
     foo(false)  // prints "foo()"
 }
@@ -267,15 +266,15 @@ Defer statements will even be executed if the containing block is exited via a _
 #load("std/io/io.che")
 
 fn Main() {
-    defer Println("1")
-    defer Println("2")
+    defer println("1")
+    defer println("2")
 
     {
-        defer Println("3")
-        defer Println("4")
+        defer println("3")
+        defer println("4")
     }
-    defer Println("5")
-    defer Println("6")
+    defer println("5")
+    defer println("6")
 }
 
 /*
@@ -308,14 +307,14 @@ fn Main() {
     use f
     // now a, b, c refer to f.a, f.b, f.c
 
-    Printf("{}, {}, {}`n", [a, b, c])
+    print_f("{}, {}, {}`n", [a, b, c])
     // prints: 1, 2, 3
 
     a += 3
     b *= 2
     c = 1
 
-    Printf("{}, {}, {}`n", [a, b, c])
+    print_f("{}, {}, {}`n", [a, b, c])
     // prints 4, 4, 1
 }
 ```

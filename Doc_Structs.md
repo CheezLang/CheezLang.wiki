@@ -104,7 +104,7 @@ fn Main() {
     let head = new List(string) { "first", &sec }
 
     while let current = &head; current != null; current = current.next {
-        Println(current.item)
+        println(current.item)
     }
 }
 

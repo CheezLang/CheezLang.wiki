@@ -8,8 +8,8 @@ Concatenate string literals and constant strings at compile time to create a new
 #load("std/io/io.che")
 
 fn Main() {
-    Println(@concat("hello ", "world", "!"))
-    Println(@concat("Typename of int is ", @typename(int)))
+    println(@concat("hello ", "world", "!"))
+    println(@concat("Typename of int is ", @typename(int)))
 }
 ```
 
@@ -28,7 +28,7 @@ File name of the file this appears in.
 
 // in test.che
 fn Main() {
-    Println(@file())
+    println(@file())
     // prints "test.che"
 }
 ```
@@ -40,7 +40,7 @@ Line of this expression.
 
 // line 3
 fn Main() {
-    Println(@line()) // line 5
+    println(@line()) // line 5
     // prints "5"
 }
 ```
@@ -52,10 +52,10 @@ Returns the alignment of a type or the type of the specified variable.
 
 fn Main() {
     let a: i32 = 5
-    Println(@alignof(a))    // 4
-    Println(@alignof(i32))  // 4
-    Println(@alignof(true)) // 1
-    Println(@alignof(bool)) // 1
+    println(@alignof(a))    // 4
+    println(@alignof(i32))  // 4
+    println(@alignof(true)) // 1
+    println(@alignof(bool)) // 1
 }
 ```
 
@@ -66,10 +66,10 @@ Returns the size in bytes of a type or the type of the specified variable.
 
 fn Main() {
     let a: i32 = 5
-    Println(@sizeof(a))    // 4
-    Println(@sizeof(i32))  // 4
-    Println(@sizeof(true)) // 1
-    Println(@sizeof(bool)) // 1
+    println(@sizeof(a))    // 4
+    println(@sizeof(i32))  // 4
+    println(@sizeof(true)) // 1
+    println(@sizeof(bool)) // 1
 }
 ```
 
@@ -88,13 +88,13 @@ Returns true if two types are equal.
 #load("std/io/io.che")
 
 fn Main() {
-    Println(@typeseq(int, i32))     // true
-    Println(@typeseq(int, u32))     // false
-    Println(@typeseq(string, bool)) // false
+    println(@typeseq(int, i32))     // true
+    println(@typeseq(int, u32))     // false
+    println(@typeseq(string, bool)) // false
 
-    let s = NewString()
-    Println(@typeseq(@typeof(s), String))       // true
-    Println(@typeseq(StringBase(char), String)) // true
+    let s = new_string()
+    println(@typeseq(@typeof(s), String))       // true
+    println(@typeseq(StringBase(char), String)) // true
 }
 ```
 
@@ -105,10 +105,10 @@ Returns a human readable name of a type or the type of the specified variable.
 
 fn Main() {
     let a: i32 = 5
-    Println(@typename(a))    // i32
-    Println(@typename(i32))  // i32
-    Println(@typename(true)) // bool
-    Println(@typename(bool)) // bool
+    println(@typename(a))    // i32
+    println(@typename(i32))  // i32
+    println(@typename(true)) // bool
+    println(@typename(bool)) // bool
 }
 ```
 
@@ -129,28 +129,28 @@ struct Vec2 {
 }
 
 fn Main() {
-    Println(@isfunction(Main))  // true
-    Println(@isfunction(0))     // false
+    println(@isfunction(Main))  // true
+    println(@isfunction(0))     // false
 
-    Println(@isenum(Foo.foo1))  // true
-    Println(@isenum(0))         // false
+    println(@isenum(Foo.foo1))  // true
+    println(@isenum(0))         // false
 
-    Println(@isstruct(Vec2))    // true
-    Println(@isstruct(0))       // false
+    println(@isstruct(Vec2))    // true
+    println(@isstruct(0))       // false
     
-    Println(@isstring("str"))   // true
-    Println(@isstring(0))       // false
+    println(@isstring("str"))   // true
+    println(@isstring(0))       // false
     
-    Println(@ispointer(null))   // true
-    Println(@ispointer(0))      // false
+    println(@ispointer(null))   // true
+    println(@ispointer(0))      // false
     
-    Println(@isfloat(1.0))      // true
-    Println(@isfloat(0))        // false
+    println(@isfloat(1.0))      // true
+    println(@isfloat(0))        // false
     
-    Println(@isbool(true))      // true
-    Println(@isbool(0))         // false
+    println(@isbool(true))      // true
+    println(@isbool(0))         // false
     
-    Println(@isint(0))          // true
-    Println(@isint(""))         // false
+    println(@isint(0))          // true
+    println(@isint(""))         // false
 }
 ```
