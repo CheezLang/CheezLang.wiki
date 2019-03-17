@@ -11,22 +11,20 @@ These are the basic types:
   - `void`
   - `any`  - an 8 byte primitive type
 
-`string` is an alias for `char[]` (char slice, pointer to data + length)
+`int` is an alias for `i64`
 
-`byte`, `short`, `int`, `long` are aliases for  `i8`, `i16`, `i32`, `i64`
-
-`ubyte`, `ushort`, `uint`, `ulong` are aliases for  `u8`, `u16`, `u32`, `u64`
+`uint` is an alias for `u64`
 
 `float` and `double` are aliases for `f32` and `f64`
 
-`c_string` is an alias for `char&` (char pointer)
+`c_string` is an alias for `*char` (char pointer)
 
 `string` is an alias for `char[]` (slice of chars, see Slices)
 
-## Pointer
+## Pointers
 Cheez has pointers.
 
-To create a pointer type just put `&` after a type.
+To create a pointer type put `*` before a type.
 
 To get the address of a variable put `&` in front of the variable name.
 
@@ -34,7 +32,7 @@ To dereference a pointer use `<<`
 ```rust
 fn Main() {
     let a: int = 5          // int
-    let a_ptr: int& = &a    // pointer to int
+    let a_ptr: *int = &a    // pointer to int
     let b = <<a_ptr         // b == 5
 }
 ```
@@ -46,18 +44,18 @@ In Cheez there are two types of arrays.
 The first is an array with a fixed size, allocated on the stack:
 
 ```rust
-#load("std:io/io.che")
+#load("std:io/io")
 
 fn Main() {
-    let a: int[5]           // array with 5 elements
-    println(@typename(a))   // i32[5]
-    println(a.length)       // 5
-    println(a[0])           // undefined, can be anything
+    let a: [5]int                   // array with 5 elements
+    println(@typename(@typeof(a)))  // [5]i64
+    println(a.length)               // 5
+    println(a[0])                   // undefined, can be anything
 
-    let b = [true, false, true] // bool array with 3 elements
-    println(@typename(b))       // bool[3]
-    println(b.length)           // 3
-    println(b[0])               // true
+    let b = [true, false, true]     // bool array with 3 elements
+    println(@typename(@typeof(b)))  // [3]bool
+    println(b.length)               // 3
+    println(b[0])                   // true
 }
 ```
 
@@ -67,11 +65,11 @@ Slices consist of a pointer and a length. The pointer can point to any kind of m
 When you want a slice, don't specify a length in the square brackets:
 
 ```rust
-#load("std:io/io.che")
+#load("std:io/io")
 
 fn Main() {
-    let slice: char[] = ['a', 'b', 'c']
-    println(@typename(slice))   // char[]
+    let slice: []char = ['a', 'b', 'c']
+    println(@typename(@typeof(slice))) // []char
     println(slice.length)       // 3
     println(slice[0])           // a
 
