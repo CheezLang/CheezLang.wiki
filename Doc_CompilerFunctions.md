@@ -5,7 +5,7 @@ There are a couple of built in functions that get evaluated at compile time:
 ## @concat
 Concatenate string literals and constant strings at compile time to create a new string literal.
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 fn Main() {
     println(@concat("hello ", "world", "!"))
@@ -24,7 +24,7 @@ fn Main() {
 ## @file
 File name of the file this appears in.
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 // in test.che
 fn Main() {
@@ -36,7 +36,7 @@ fn Main() {
 ## @line
 Line of this expression.
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 // line 3
 fn Main() {
@@ -48,7 +48,7 @@ fn Main() {
 ## @alignof
 Returns the alignment of a type or the type of the specified variable.
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 fn Main() {
     let a: i32 = 5
@@ -62,7 +62,7 @@ fn Main() {
 ## @sizeof
 Returns the size in bytes of a type or the type of the specified variable.
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 fn Main() {
     let a: i32 = 5
@@ -85,7 +85,7 @@ fn Main() {
 ## @typeseq
 Returns true if two types are equal.
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 fn Main() {
     println(@typeseq(int, i32))     // true
@@ -101,7 +101,7 @@ fn Main() {
 ## @typename
 Returns a human readable name of a type or the type of the specified variable.
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 fn Main() {
     let a: i32 = 5
@@ -116,7 +116,7 @@ fn Main() {
 Checks wither the specified type or variables' type is *.
 
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 enum Foo {
     foo1

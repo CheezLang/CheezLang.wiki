@@ -26,13 +26,70 @@ If the function takes parameters they go inside the parentheses.
 If the function returns something it can be used as where an expression is required.
 
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 fn Main() {
     foo()
     let sum = add(1, 2)
 
     println("hello")
+}
+```
+
+## Named parameters and default values
+Parameters can specify a default value. There can be no parameter without a default value after a parameter with a default value.
+When calling a function one can use the names of the parameters to provide arguments in any order.
+```rust
+#load("std:io/io")
+
+fn print_slice(slice: []$T, separator: string = ", ", start: string = "[", end: string = "]") {
+    print(start)
+    while let i = 0; i < slice.length; i += 1 {
+        if i > 0 { print(separator) }
+        print(slice[i])
+    }
+    println(end)
+}
+
+fn Main() {
+    // equivalent to: print_slice([1, 2, 3], ", ", "[", "]")
+    print_slice([1, 2, 3]) // [1, 2, 3]
+
+    // equivalent to: print_slice([1, 2, 3], " ", "[", "]")
+    print_slice([1, 2, 3], " ") // [1 2 3]
+
+    // equivalent to: print_slice([1, 2, 3], " ", "[", "]")
+    print_slice([1, 2, 3], start = "", end = "") // 1, 2, 3
+
+    // equivalent to: print_slice([1, 2, 3], " ", "numbers: ", "")
+    print_slice([1, 2, 3], " ", "numbers: ", "") // numbers: 1 2 3
+
+    // equivalent to: print_slice([1, 2, 3], ":", "{", "}")
+    print_slice(end = "}", slice = [1, 2, 3], separator = ":", start = "{") // {1:2:3}
+}
+```
+
+## Named Return
+The return type can be annotated with a name. This allows you to assign to the return value as if it were a variable.
+
+```rust
+// these to functions are do the same
+fn inc1(a: int) -> x: int {
+    x = a + 1
+    // equivalent: return a + 1
+}
+
+fn inc2(a: int) -> int {
+    return a + 1
+}
+
+fn swap1(t: (a: int, b: int)) -> (x: int, y: int) {
+    x = t.b
+    y = t.a
+}
+
+fn swap2(t: (a: int, b: int)) -> (int, int) {
+    return (t.b, t.a)
 }
 ```
 
@@ -49,7 +106,7 @@ This function can now be used to add any values which support the __+__ operator
 
 When calling this function the compiler infers a concrete type for __$T__ and then creates a new version of this function where __T__ is the inferred type.
 
-The compiler can use parameters and the return type to infer polymorphic types, but it only uses the ones which are annotated with a dollar sign __$__.
+The compiler can use parameters to infer polymorphic types, but it only uses the ones which are annotated with a dollar sign __$__.
 
 In this case it will only use the first parameter to infer the type of __T__.
 
@@ -89,63 +146,24 @@ fn Main() {
 }
 ```
 
-### Examples from the standard library
+## Constant Parameters
+When putting __$__ infront of the name of a parameter it becomes constant. This means that inside the function it can be treatet as a compile time consant.
+When calling a function with constant parameters arguments corresponding to constant parameters must be constant values.
+Constant parameters can be types.
 ```rust
-// std/io/io.che
-fn print(v: $T) {
-    if @isbool(T) {
-        if v {
-            print_string("true")
-        } else {
-            print_string("false")
-        }
-    } else if (@typeseq(string, T)) {
-        print_string(v)
-    } else if @isint(T) {
-        print_int(v)
-    } else if @typeseq(T, f64) {
-        print_float(v)
-    } else if @typeseq(T, f32) {
-        print_float(v)
-    } else if @isstring(T) {
-        print_string(v)
-    } else if @typeseq(String, T) {
-        print_stringl(&v)
-    } else if @typeseq(String&, T) {
-        print_stringl(v)
-    } else if @isenum(T) {
-        print_int((int)v)
-    } else if @typeseq(T, char) {
-        print_char(v)
-    } else if @typeseq(T, $X[]) {
-        print_slice(v)
-    } else {
-        @error(@concat("print() can't be called with type ", @typename(T)))
-    }
+#load("std:io/io")
+
+struct Foo(T: type) {
+
 }
 
-fn printSlice(slice: $T[]) {
-    print("[")
-    while let i = 0; i < slice.length; i += 1 {
-        if i > 0 {
-            print(", ")
-        }
-        print(slice[i])
-    }
-    print("]")
+fn print_type_name($T: type) {
+    println(@typename(T))
 }
 
-// ...
-```
-```rust
-// main.che
 fn Main() {
-    let intSlice: int[] = [1, 2, 3]
-    print_slice(intSlice)
-    println("")
-
-    let boolSlice: bool[] = [true, false, true]
-    print_slice(boolSlice)
-    println("")
+    print_type_name(int)                // i64
+    print_type_name(type []*int)        // []*i64
+    print_type_name(type Foo(ref bool)) // Foo(ref bool)
 }
 ```

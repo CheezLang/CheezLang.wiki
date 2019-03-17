@@ -50,12 +50,11 @@ fn Main() {
 ## Impl
 
 You can implement functions for structs using an __impl__ block.
+In an impl block `Self` refers to the target type of the block.
+If a function takes `Self` or `ref Self` as its first parameter it must be called using the unified function call syntax.
+If no name is provided for the `Self` parameter it will be available as `self`.
 
-When calling functions defined on a struct, the value it is called on gets passed to the function as an implicit first parameter named `self`.
-
-If the function has the `ref` modifier the value gets passed by reference, otherwise it gets passed by value.
-
-If your struct gets bigger you may want to use `ref` for all functions to prevent the overhead of copying the entire struct on each function invocation.
+Otherwise it must be called using the types name.
 
 ```rust
 struct Vec2 {
@@ -64,26 +63,30 @@ struct Vec2 {
 }
 
 impl Vec2 {
-    fn add(other: Vec2) -> Vec2 {
+    fn add(Self, other: Self) -> Self {
         return new Vec2 {
             self.x + other.x,
             self.y + other.y
         }
     }
     
-    ref fn add_to_this(other: Vec2) {
+    fn add_to_this(ref Self, other: Self) {
         self.x += other.x
         self.y += other.y
+    }
+
+    fn create(x: float = 0, y: float = 0) -> Self {
+        return new {x, y}
     }
 }
 
 fn Main() {
-    let v1 = new Vec2{1, 2}
-    let v2 = new Vec2{3, 4}
+    let v1 = Vec2::create(1, 2)
+    let v2 = Vec2::create(3, 4)
 
     let v3 = v1.add(v2)
 
-    v3.add(new Vec2{5, 6})
+    v3.add(Vec2::create(5, 6))
 }
 ```
 
@@ -91,11 +94,11 @@ fn Main() {
 Structs can accept parameters, currently only types
 
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 struct List(ItemType: type) {
     item: ItemType
-    next: List(ItemType)&
+    next: *List(ItemType)
 }
 
 fn Main() {
@@ -122,7 +125,7 @@ third
 ```rust
 // std/string.che
 struct StringBase(CharType: type) {
-    data: CharType&
+    data: *CharType
     length: int
     capacity: int
     allocator: Allocator
@@ -132,40 +135,16 @@ let String = StringBase(char)
 let Utf32String = StringBase(int)
 
 impl StringBase($CharType) {
-    ref fn GetLength() -> int {
+    fn GetLength(ref Self) -> int {
         return length
     }
 
-    ref fn CharAt(i: $T) -> CharType {
+    fn CharAt(ref Self, i: $T) -> CharType {
         return data[i]
     }
 
     // ...
 }
 
-// ...
-```
-
-```rust
-// std/array.che
-
-// dynamic array
-struct Array(ElementType: type) {
-    data: ElementType&
-    length: uint
-    capacity: uint
-    allocator: Allocator
-}
-
-impl Array($ElementType) {
-    ref fn Init() {
-        allocator = new StdHeapAllocator{}
-        length = 0
-        capacity = 10
-        data = allocator.allocate((ulong)capacity, @sizeof(ElementType), @alignof(ElementType))
-    }
-
-    // ...
-}
 // ...
 ```

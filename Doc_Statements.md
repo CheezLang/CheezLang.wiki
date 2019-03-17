@@ -1,21 +1,23 @@
 # Statements
 
 ## Blocks
-Curly braces can be used to create a block statement.
+Curly braces can be used to create a block expression.
 
-Block statements introduce a new scope and are used to group statements together.
+Block expressions introduce a new scope and are used to group statements together.
 
 All deferred statements in a block will be executed when that block exits, even on return/break/continue.
 
+The last expression in a block becomes the value of the block.
+
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 fn Main() {
     let a = 5
     let b = 10
     {
         let a = 0
-        print_f("{}, {}`n", [a, b])
+        printf("{}, {}`n", [a, b])
         // prints:
         // 0, 10
 
@@ -24,30 +26,29 @@ fn Main() {
             // ...
         }
     }
-    print_f("{}, {}`n", [a, b])
+    printf("{}, {}`n", [a, b])
     // prints:
     // 5, 10
 }
 ```
 
 ## Variable declaration
-A variable can be declared using the `let` keyword. Variables can shadow previously declared variables, even with a different type.
+A variable can be declared using the `let` keyword.
 ```rust
 fn Main() {
-    let a = 1           // variable of type i32, inferred by the compiler
+    let a = 1           // variable of type i64, inferred by the compiler
     let b: i16 = 2      // variable of type i16
     let c: bool         // variable of type bool
 
-    let a = (i16)a + b  // new variable a of type 16, shadows the previous a
 }
 ```
 
-## If statement
-An if statement can be used to run some code only when certain conditions are met.
+## If Expression
+An if expression can be used to run some code only when certain conditions are met.
 
-If statements in Cheez don't use parentheses around the condition. The condition has to be of type `bool`. The body has to be a block statement, even if there is only one statement in the body (This may change soon).
+If expressions in Cheez don't use parentheses around the condition. The condition has to be of type `bool`. The body has to be a block expression, even if there is only one statement in the body (This may change soon).
 
-An if statement can optionally be followed by an else statement.
+An if expression can optionally be followed by an else case.
 
 ```rust
 fn Main() {
@@ -70,6 +71,12 @@ fn Main() {
     {
         // the parentheses dont have to be on the same line, same goes for the else
     }
+
+    let x = if b {
+        5
+    } else {
+        10
+    }
 }
 ```
 
@@ -83,31 +90,31 @@ A while loop can optionally declare a variable at the before the condition.
 A while loop can optionally provide a statement after the condition and before the block which will be executed at the end of every loop iteration.
 
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 fn Main() {
     let i = 0
     while i < 3 {
-        print_f("{}`n", [i])
+        printf("{}`n", [i])
         i += 1
     }
 
     println("")
 
     while i < 6; i += 1 {
-        print_f("{}`n", [i])
+        printf("{}`n", [i])
     }
 
     println("")
 
     while let i = 6; i < 9; i += 1 {
-        print_f("{}`n", [i])
+        printf("{}`n", [i])
     }
 
     println("")
 
     while let i = 9; i < 10 {
-        print_f("{}`n", [i])
+        printf("{}`n", [i])
         i = 10
     }
 
@@ -139,7 +146,7 @@ Cheez has __continue__ and __break__ statements which can be used in while loops
 Continue goes back to the beginning of the loop. If a statement is defined in the loop header, after the loop condition, it will be executed when continuing.
 
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 fn Main() {
     let a = 0
@@ -147,7 +154,7 @@ fn Main() {
         if a % 2 == 0 {
             continue
         }
-        print_f("Odd number: {}`n", [a])
+        printf("Odd number: {}`n", [a])
     }
 }
 ```
@@ -156,7 +163,7 @@ fn Main() {
 Break breaks out of the loop.
 
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 fn Main() {
     // "end of loop iteration" will not be printed after breaking
@@ -183,7 +190,7 @@ There is no default case yet.
 
 
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 enum Test {
     Foo
@@ -233,7 +240,7 @@ The return statement returns from the current function.
 If the function has a return type a value can be specified which will be returned to the caller
 
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 fn add(a: int, b: int) -> int {
     return a + b
@@ -249,7 +256,7 @@ fn foo(b: bool) {
 
 fn Main() {
     let x = add(1, 2)
-    print_f("{}`n", [x])
+    printf("{}`n", [x])
     foo(true)   // wont print
     foo(false)  // prints "foo()"
 }
@@ -263,7 +270,7 @@ Multiple defer statements will be executed in reverse order.
 Defer statements will even be executed if the containing block is exited via a __return__, __break__ or __continue__.
 
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 fn Main() {
     defer println("1")
@@ -294,7 +301,7 @@ Prints:
 The __use__ statement can be used to import struct members into the current scope
 
 ```rust
-#load("std/io/io.che")
+#load("std:io/io")
 
 struct Foo {
     a: int
@@ -307,14 +314,14 @@ fn Main() {
     use f
     // now a, b, c refer to f.a, f.b, f.c
 
-    print_f("{}, {}, {}`n", [a, b, c])
+    printf("{}, {}, {}`n", [a, b, c])
     // prints: 1, 2, 3
 
     a += 3
     b *= 2
     c = 1
 
-    print_f("{}, {}, {}`n", [a, b, c])
+    printf("{}, {}, {}`n", [a, b, c])
     // prints 4, 4, 1
 }
 ```
